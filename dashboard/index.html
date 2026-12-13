@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EdgeFlow — Traffic replay</title>
+  <style>
+    :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #0c1522; color: #e6edf7 }
+    body { margin: 0 auto; max-width: 1100px; padding: 28px 20px }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap }
+    h1 { margin:0; font-size: 28px } h2 { font-size:18px } p { color:#aebdd0; line-height:1.5 }
+    .badge { color:#ffe29b; background:#4e3e18; padding:8px 12px; border-radius:6px }
+    section { background:#152235; border:1px solid #2a3b52; padding:18px; border-radius:10px; margin-top:18px }
+    .controls { display:flex; gap:14px; align-items:center; flex-wrap:wrap }
+    select, button { background:#22344b; color:#fff; border:1px solid #50647d; border-radius:5px; padding:8px }
+    input[type=range] { flex:1; min-width:180px } canvas { width:100%; height:360px; background:#0d1827; border-radius:6px; margin-top:14px }
+    .scroll { overflow-x:auto } table { width:100%; border-collapse:collapse; white-space:nowrap }
+    th, td { text-align:right; padding:10px 8px; border-bottom:1px solid #2a3b52 } th:first-child, td:first-child { text-align:left }
+    th { color:#aebdd0; font-weight:500 } .note { font-size:13px } #error { color:#ffaeae }
+  </style>
+</head>
+<body>
+  <header><div><h1>EdgeFlow</h1><p>Traffic trajectory replay &amp; routing benchmark</p></div><span class="badge">Dữ liệu và remote mô phỏng</span></header>
+  <p>Không kết nối Nosana. Thời gian, chi phí và lưu lượng trong bảng là giá trị giả lập hoặc ước tính, không phải phép đo thực tế.</p>
+  <p id="error" role="alert"></p>
+  <section>
+    <div class="controls"><label>Policy <select id="policy"></select></label><button id="play">Phát</button><input id="frame" type="range" min="0" value="0" aria-label="Vị trí phát lại"><span id="position"></span></div>
+    <canvas id="canvas" width="1000" height="360" aria-label="Quỹ đạo quá khứ, thực tế và dự đoán"></canvas>
+    <p id="details"></p><p class="note">Xanh dương: lịch sử · Xanh lá: thực tế tương lai · Cam: dự đoán. Mỗi bước là một yêu cầu dự đoán của một đối tượng.</p>
+  </section>
+  <section><h2>So sánh chính sách</h2><div class="scroll"><table><thead><tr><th>Policy</th><th>ADE</th><th>FDE</th><th>P95 mô phỏng (ms)</th><th>Byte ước tính</th><th>USD mô phỏng</th><th>Remote thành công / thử</th><th>Fallback</th></tr></thead><tbody id="summary"></tbody></table></div><p class="note">ADE/FDE theo đơn vị tọa độ dữ liệu mẫu; các policy cùng chạy trên một tập yêu cầu.</p></section>
+  <script src="app.js"></script>
+</body>
+</html>
