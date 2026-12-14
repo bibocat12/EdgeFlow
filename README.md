@@ -33,6 +33,7 @@ Dashboard đọc file mặc định `results/benchmark.json`; nếu dùng tùy c
 4. [Kế hoạch thực nghiệm](docs/04-evaluation.md) — baseline, chỉ số và cách so sánh công bằng.
 5. [Ngân sách và vận hành Nosana](docs/05-nosana-budget.md) — kiểm soát chi phí, kiểm chứng khả năng triển khai.
 6. [Quyết định và giả định](docs/06-decisions.md) — các điểm cần xác minh và quyết định còn mở.
+7. [Dataset giao thông Việt Nam](docs/07-vietnam-datasets.md) — VnTraffic, UIT-VehPredTraj và cách chọn dữ liệu.
 
 ## Đích MVP
 
